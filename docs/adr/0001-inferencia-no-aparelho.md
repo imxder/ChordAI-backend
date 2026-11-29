@@ -33,6 +33,6 @@ A extração da feature fica dentro do `.tflite`: o app manda o áudio bruto (33
   - o áudio não sai do celular;
   - não tem custo de nuvem;
   - a inferência leva uns 9 ms por janela no computador de desenvolvimento com 1 thread (`export/export_report.json`, `latency_ms_tflite_1thread`). No celular ainda não foi medido.
-- O custo: atualizar o modelo exige uma versão nova do app, porque o `.tflite` vai dentro dele, em `assets/models/`. Para saber qual arquivo está em cada versão, cada modelo fica numa GitHub Release do backend, e o app confere o hash do `.tflite` contra o `model_info.json`.
+- O custo: atualizar o modelo exige uma versão nova do app, porque o `.tflite` vai dentro dele, em `assets/models/`. Para saber qual arquivo está em cada versão, cada modelo fica numa GitHub Release do backend, e o `tool/conferir_modelos.py` compara o sha256 do `.tflite` com o do `model_info.json`. Ele roda no CI e na release, e o build falha se o modelo for diferente do registrado. O app não recalcula o hash ao abrir.
 - O app fica maior. Cada modelo float32 tem uns 420 KB (`export/export_report.json`, `size_kb_float32`).
 - A API Flask vira ferramenta de desenvolvimento. Ela continua usando o modelo antigo dela (`trained_model/`, chroma_cqt), que não é nenhum dos modelos do app.

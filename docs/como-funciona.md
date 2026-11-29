@@ -90,5 +90,5 @@ O `build_tflite.py` sempre grava em `export/`, então exportar um modelo apaga o
 
 - Não existe um teste do violão em outras condições. A sessão `s3` não foi gravada. Os `take02` são da mesma sessão do treino, então o número deles sai otimista (ADR 0002).
 - O teste de sem acorde gravado é pequeno: 48 janelas, da mesma sessão do resto do dataset próprio (ADR 0002).
-- O teste de latência é no computador. Os 8,78 ms do `export_report.json` (`latency_ms_tflite_1thread`, float32) são do computador de desenvolvimento com 1 thread. No celular ainda não foi medido.
+- O teste de latência é no computador. No computador de desenvolvimento, com 1 thread e float32, o v3 leva 9,02 ms por janela e o v3_meu, 8,78 ms (`latency_ms_tflite_1thread` do `export_report.json` das releases `model-v3` e `model-v3-meu`). No celular ainda não foi medido.
 - Os modelos estão congelados. Os modelos não foram retreinados nem recalibrados depois da exportação.
