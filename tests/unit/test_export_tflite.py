@@ -56,7 +56,7 @@ def test_model_info_is_consistent():
 
 
 def test_model_info_tem_o_hash_dos_tflite():
-    # o app confere o .tflite dos assets contra esse hash
+    # o CI e a release do app conferem o .tflite dos assets contra esse hash
     import hashlib
     info = _load('model_info.json')
     for tipo, arquivo in info['files'].items():

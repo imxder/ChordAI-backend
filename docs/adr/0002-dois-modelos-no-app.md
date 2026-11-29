@@ -38,4 +38,4 @@ Os dois modelos usam o Guitar Chords V3, com autorização da autora, dada por e
 
 - O app fica uns 420 KB maior por ter o segundo modelo (`export/export_report.json`, `size_kb_float32`).
 - O app precisa mostrar o Lá maior só quando o v3_meu está escolhido.
-- Cada modelo tem a sua GitHub Release no backend (`model-v3` e `model-v3-meu`), e o app confere o hash dos dois.
+- Cada modelo tem a sua GitHub Release no backend (`model-v3` e `model-v3-meu`), e o `tool/conferir_modelos.py` confere o hash dos dois no CI e na release. O app não recalcula o hash ao abrir.
